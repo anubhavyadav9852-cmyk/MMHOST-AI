@@ -72,6 +72,7 @@ async function askAI(key){
 let busy = false;
 async function ask(q){
   if (busy) return;
+  show(true);
   busy = true;
   add(q, true);
   history.push({role:"user", parts:[{text:q}]});
@@ -100,6 +101,35 @@ for (const item of KB) {
   item.keys.push(item.title.toLowerCase());
   $("chips").append(b);
 }
+function show(chat){
+  $("home").hidden = chat;
+  for (const id of ["chat","chips","form"]) $(id).hidden = !chat;
+  $("tabHome").classList.toggle("on", !chat);
+  $("tabChat").classList.toggle("on", chat);
+}
+$("tabHome").onclick = () => show(false);
+$("tabChat").onclick = () => show(true);
+
+const icons = ["⏯️","📁","🧩","💾","🗄️","⏰","🌐","⚙️","👥","🛠️","🔒","🎨","🔗","💎"];
+function renderHome(){
+  const base = store.get("panel");
+  $("status").textContent = base ? "नीचे से काम चुनो" : "पहले ऊपर ⚙️ में पैनल का लिंक डालो";
+  $("openPanel").hidden = !/^https?:\/\//i.test(base);
+  if (!$("openPanel").hidden) $("openPanel").href = base;
+  $("tiles").replaceChildren(...KB.map((item, i) => {
+    // पैनल वाला काम सीधे पेज खोले, बाकी AI Help में जवाब दिखाए
+    const url = linkFor(item), el = document.createElement(url ? "a" : "button");
+    el.className = "tile";
+    if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
+    else el.onclick = () => ask(item.title);
+    const icon = document.createElement("span");
+    icon.textContent = icons[i] || "❓";
+    el.append(icon, item.title);
+    return el;
+  }));
+}
+renderHome();
+
 $("openSettings").onclick = () => {
   for (const k of ["panel","server","key"]) $(k).value = store.get(k);
   $("settings").returnValue = "";
@@ -108,6 +138,7 @@ $("openSettings").onclick = () => {
 $("settings").onclose = () => {
   if ($("settings").returnValue === "save")
     for (const k of ["panel","server","key"]) store.set(k, $(k).value.trim());
+  renderHome();
 };
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 add("नमस्ते! पैनल में क्या करना है, पूछो। पहले ⚙️ में पैनल का लिंक डाल दो।");

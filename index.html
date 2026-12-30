@@ -11,9 +11,14 @@
 </head>
 <body>
 <header><b>💜 MMHOST AI</b><button id="openSettings" aria-label="सेटिंग">⚙️</button></header>
-<main id="chat" aria-live="polite"></main>
-<div id="chips"></div>
-<form id="form"><input id="input" placeholder="अपना सवाल लिखो…" autocomplete="off" maxlength="1000"><button id="send">➤</button></form>
+<section id="home">
+  <div class="card hero"><h1>तुम्हारा Minecraft सर्वर</h1><p id="status"></p><a id="openPanel" class="big" target="_blank" rel="noopener">▶ पैनल खोलो</a></div>
+  <div id="tiles"></div>
+</section>
+<main id="chat" aria-live="polite" hidden></main>
+<div id="chips" hidden></div>
+<form id="form" hidden><input id="input" placeholder="अपना सवाल लिखो…" autocomplete="off" maxlength="1000"><button id="send">➤</button></form>
+<nav><button id="tabHome" class="on">🏠 Home</button><button id="tabChat">🤖 AI Help</button></nav>
 <dialog id="settings">
   <form method="dialog">
     <label>पैनल का लिंक<input id="panel" type="url" placeholder="https://panel.example.com"></label>
