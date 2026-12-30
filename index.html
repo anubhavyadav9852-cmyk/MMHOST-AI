@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12101c">
+<title>MMHOST AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>💜 MMHOST AI</b><button id="openSettings" aria-label="सेटिंग">⚙️</button></header>
+<main id="chat" aria-live="polite"></main>
+<div id="chips"></div>
+<form id="form"><input id="input" placeholder="अपना सवाल लिखो…" autocomplete="off" maxlength="1000"><button id="send">➤</button></form>
+<dialog id="settings">
+  <form method="dialog">
+    <label>पैनल का लिंक<input id="panel" type="url" placeholder="https://panel.example.com"></label>
+    <label>Server ID (पैनल URL में /server/ के बाद वाला)<input id="server" placeholder="a1b2c3d4"></label>
+    <label>Gemini API key (optional, AI जवाब के लिए)<input id="key" type="password" autocomplete="off"></label>
+    <small>Key सिर्फ़ इसी फ़ोन के browser में रहती है और सीधे Google को जाती है।</small>
+    <button value="save">Save</button><button value="cancel">बंद करो</button>
+  </form>
+</dialog>
+<script src="kb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
