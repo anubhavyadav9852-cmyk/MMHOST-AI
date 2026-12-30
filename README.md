@@ -1,15 +1,15 @@
 # MMHOST AI
 
-MMHOST के Minecraft पैनल का हिंदी सहायक ऐप (web app / PWA)।
+Helper web app (PWA) for the MMHOST Minecraft panel.
 
-## चालू करना
+## Setup
 1. Repo → Settings → Pages → Deploy from a branch → `main` / `(root)` → Save
-2. कुछ मिनट बाद खोलो: https://anubhavyadav9852-cmyk.github.io/MMHOST-AI/
+2. After a few minutes open https://anubhavyadav9852-cmyk.github.io/MMHOST-AI/
 3. Chrome menu → Add to Home screen
-4. ऐप में ⚙️ → पैनल लिंक और Server ID डालो
+4. In the app, tap ⚙️ and add your panel link and Server ID
 
-## AI जवाब
-Google AI Studio से Gemini API key लेकर ⚙️ में डालो। बिना key के तय सवाल-जवाब चलते हैं।
-**Key को कभी इस repo में मत डालो** (repo public है)। सब ग्राहकों के लिए AI चाहिए तो backend server बनाना होगा।
+## AI answers
+Get a Gemini API key from Google AI Studio and add it in ⚙️. Without a key the app uses built-in answers.
+**Never put the key in this repo** (it is public). Giving AI to all customers needs a backend server.
 
-नए सवाल-जवाब `kb.js` में जोड़ो।
+Add new questions and answers in `kb.js`.

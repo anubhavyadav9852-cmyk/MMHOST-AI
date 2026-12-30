@@ -12,7 +12,7 @@ function add(text, me, link){
   d.textContent = text;
   if (link) {
     const a = document.createElement("a");
-    a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "↗ पैनल में खोलो";
+    a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "↗ Open in panel";
     d.append(document.createElement("br"), a);
   }
   $("chat").append(d); d.scrollIntoView({block:"end"});
@@ -24,7 +24,7 @@ function find(q){
   const words = t.split(/[^\p{L}\p{M}\p{N}]+/u);
   let best = null, score = 0;
   for (const item of KB) {
-    // छोटे अंग्रेज़ी शब्द पूरे मिलने चाहिए, ताकि "ip" किसी और शब्द में न पकड़ा जाए
+    // short keywords must match a whole word, so "ip" is not found inside other words
     const s = item.keys.filter(k => k.length < 4 ? words.includes(k) : t.includes(k)).length;
     if (s > score) { best = item; score = s; }
   }
@@ -51,21 +51,21 @@ async function api(path, key, body){
 
 async function askAI(key){
   if (!model) {
-    // model का नाम बदलता रहता है, इसलिए list से चुनते हैं
+    // model names change, so pick one from the list
     const list = (await api("models?pageSize=200", key)).models
       .filter(m => m.supportedGenerationMethods?.includes("generateContent"))
       .map(m => m.name)
       .filter(n => n.includes("flash") && !/image|tts|audio|live|preview|exp/.test(n));
     model = list.find(n => n.endsWith("flash-latest")) || list.sort().pop();
-    if (!model) throw new Error("कोई Gemini flash model नहीं मिला");
+    if (!model) throw new Error("No Gemini flash model found");
   }
-  const system = "तुम MMHOST (Minecraft hosting, Pterodactyl पैनल) के सहायक हो। यूज़र की भाषा में छोटे, आसान जवाब दो। पक्का न हो तो साफ़ कहो। पासवर्ड या API key कभी मत माँगो। जानकारी: " + JSON.stringify(KB);
+  const system = "You are the assistant for MMHOST (Minecraft hosting, Pterodactyl panel). Always reply in English with short, simple answers. Say clearly when you are not sure. Never ask for passwords or API keys. Info: " + JSON.stringify(KB);
   const j = await api(model + ":generateContent", key, {
     systemInstruction: {parts:[{text: system}]},
     contents: history.slice(-9)
   });
   const out = j.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("");
-  if (!out) throw new Error("खाली जवाब आया");
+  if (!out) throw new Error("Empty reply");
   return out;
 }
 
@@ -77,10 +77,10 @@ async function ask(q){
   add(q, true);
   history.push({role:"user", parts:[{text:q}]});
   const item = find(q), key = store.get("key"), box = add("…");
-  let answer = item ? item.text : "इसका जवाब मेरे पास अभी नहीं है। Discord पर पूछो: " + DISCORD;
+  let answer = item ? item.text : "I don't have an answer for that yet. Ask on Discord: " + DISCORD;
   if (key) {
     try { answer = await askAI(key); }
-    catch (e) { model = ""; answer += "\n\n(AI से जवाब नहीं आया: " + e.message + ")"; }
+    catch (e) { model = ""; answer += "\n\n(AI did not reply: " + e.message + ")"; }
   }
   box.remove();
   add(answer, false, linkFor(item));
@@ -97,7 +97,7 @@ for (const item of KB) {
   const b = document.createElement("button");
   b.textContent = item.title;
   b.onclick = () => ask(item.title);
-  // बटन के नाम से भी सही जवाब मिले
+  // the button title should also match its answer
   item.keys.push(item.title.toLowerCase());
   $("chips").append(b);
 }
@@ -113,11 +113,11 @@ $("tabChat").onclick = () => show(true);
 const icons = ["⏯️","📁","🧩","💾","🗄️","⏰","🌐","⚙️","👥","🛠️","🔒","🎨","🔗","💎"];
 function renderHome(){
   const base = store.get("panel");
-  $("status").textContent = base ? "नीचे से काम चुनो" : "पहले ऊपर ⚙️ में पैनल का लिंक डालो";
+  $("status").textContent = base ? "Pick a task below" : "First add your panel link in ⚙️ above";
   $("openPanel").hidden = !/^https?:\/\//i.test(base);
   if (!$("openPanel").hidden) $("openPanel").href = base;
   $("tiles").replaceChildren(...KB.map((item, i) => {
-    // पैनल वाला काम सीधे पेज खोले, बाकी AI Help में जवाब दिखाए
+    // panel tasks open the page; others answer in AI Help
     const url = linkFor(item), el = document.createElement(url ? "a" : "button");
     el.className = "tile";
     if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
@@ -141,4 +141,4 @@ $("settings").onclose = () => {
   renderHome();
 };
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-add("नमस्ते! पैनल में क्या करना है, पूछो। पहले ⚙️ में पैनल का लिंक डाल दो।");
+add("Hello! Ask me how to do anything in the panel. First add your panel link in ⚙️.");

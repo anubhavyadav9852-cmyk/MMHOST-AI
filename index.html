@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,22 +10,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><b>💜 MMHOST AI</b><button id="openSettings" aria-label="सेटिंग">⚙️</button></header>
+<header><b>💜 MMHOST AI</b><button id="openSettings" aria-label="Settings">⚙️</button></header>
 <section id="home">
-  <div class="card hero"><h1>तुम्हारा Minecraft सर्वर</h1><p id="status"></p><a id="openPanel" class="big" target="_blank" rel="noopener">▶ पैनल खोलो</a></div>
+  <div class="card hero"><h1>Your Minecraft Server</h1><p id="status"></p><a id="openPanel" class="big" target="_blank" rel="noopener">▶ Open Panel</a></div>
   <div id="tiles"></div>
 </section>
 <main id="chat" aria-live="polite" hidden></main>
 <div id="chips" hidden></div>
-<form id="form" hidden><input id="input" placeholder="अपना सवाल लिखो…" autocomplete="off" maxlength="1000"><button id="send">➤</button></form>
+<form id="form" hidden><input id="input" placeholder="Type your question…" autocomplete="off" maxlength="1000"><button id="send">➤</button></form>
 <nav><button id="tabHome" class="on">🏠 Home</button><button id="tabChat">🤖 AI Help</button></nav>
 <dialog id="settings">
   <form method="dialog">
-    <label>पैनल का लिंक<input id="panel" type="url" placeholder="https://panel.example.com"></label>
-    <label>Server ID (पैनल URL में /server/ के बाद वाला)<input id="server" placeholder="a1b2c3d4"></label>
-    <label>Gemini API key (optional, AI जवाब के लिए)<input id="key" type="password" autocomplete="off"></label>
-    <small>Key सिर्फ़ इसी फ़ोन के browser में रहती है और सीधे Google को जाती है।</small>
-    <button value="save">Save</button><button value="cancel">बंद करो</button>
+    <label>Panel link<input id="panel" type="url" placeholder="https://panel.example.com"></label>
+    <label>Server ID (the part after /server/ in the panel URL)<input id="server" placeholder="a1b2c3d4"></label>
+    <label>Gemini API key (optional, for AI answers)<input id="key" type="password" autocomplete="off"></label>
+    <small>The key stays in this phone's browser and is sent only to Google.</small>
+    <button value="save">Save</button><button value="cancel">Close</button>
   </form>
 </dialog>
 <script src="kb.js"></script>
