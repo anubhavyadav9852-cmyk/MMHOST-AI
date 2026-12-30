@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlockMotion</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0d1210;color:#eef4ef;font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:720px;margin:auto;padding:16px}
+h1{margin:0;color:#6fdc7a}h2{font-size:17px;margin:20px 0 8px}
+p{margin:4px 0;color:#9fb0a3}
+button{font:inherit;border:0;border-radius:12px;padding:12px 14px;background:#22302a;color:#eef4ef}
+button.main{background:#3fae49;font-weight:700}
+.card{display:block;width:100%;text-align:left;margin:10px 0;padding:18px;background:#17211c;border-left:8px solid #3fae49}
+.card b{display:block;font-size:19px}
+textarea{width:100%;min-height:170px;background:#17211c;color:#eef4ef;border:1px solid #34493d;border-radius:12px;padding:10px;font:14px/1.5 monospace}
+canvas{width:100%;border-radius:12px;background:#87c5f5;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#err{color:#ff9b8a;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🟩 BlockMotion</h1>
+<p>कमांड से 3D block animation बनाओ · Make 3D block animations with commands</p>
+
+<section id="home">
+  <button class="card" id="goCode"><b>▶ कोड है / I have code</b>Claude से मिला कोड डालो और animation देखो</button>
+  <button class="card" id="goGet"><b>✨ कोड चाहिए / Get code</b>कहानी लिखो, Claude के लिए prompt पाओ</button>
+  <h2>पुराने प्रोजेक्ट / Recent</h2><div id="recent"></div>
+</section>
+
+<section id="edit" hidden>
+  <div class="row"><button class="back">← Home</button></div>
+  <canvas id="cv" width="720" height="1280" style="max-height:60vh;width:auto;max-width:100%;margin:auto"></canvas>
+  <div class="row"><button class="main" id="play">▶ Play</button><button id="rec">⬇ Video save</button></div>
+  <textarea id="code" spellcheck="false"></textarea>
+  <div id="err"></div>
+</section>
+
+<section id="get" hidden>
+  <div class="row"><button class="back">← Home</button></div>
+  <h2>अपनी कहानी लिखो / Your story</h2>
+  <textarea id="story" placeholder="दो दोस्त मिलते हैं, हाथ हिलाते हैं और डांस करते हैं"></textarea>
+  <div class="row"><button class="main" id="copy">Prompt copy करो</button></div>
+  <p id="note">Copy करके Claude में paste करो, फिर मिला हुआ कोड "I have code" में डालो।</p>
+  <textarea id="prompt" readonly></textarea>
+</section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
